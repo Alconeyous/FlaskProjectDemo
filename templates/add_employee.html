@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!-- htmlhint: attr-unsafe-chars:false -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Employee - Employee Info</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <a href="/" class="logo">Employee Info</a>
+            <nav>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/add_employee">Add Employee</a></li>
+                    <li><a href="/aboutus">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="content-wrapper">
+            <div class="contact-container" style="max-width: 500px;">
+                <h1>Add New Employee</h1>
+
+                <!-- Messages: Flash success and error notifications -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div style="padding: 1rem; margin-bottom: 1rem; border-radius: 10px;
+                                        background-color: {% if category == 'error' %}#fee{% else %}#efe{% endif %};
+                                        border: 1px solid {% if category == 'error' %}#fcc{% else %}#cfc{% endif %};
+                                        color: {% if category == 'error' %}#c33{% else %}#363{% endif %};">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <p style="text-align: center; margin-bottom: 2rem; color: #5a6c7d;">Add a new employee to the system.</p>
+
+                <form method="POST" action="/add_employee">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter email address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <input type="text" id="department" name="department" placeholder="Enter department">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="position">Position</label>
+                        <input type="text" id="position" name="position" placeholder="Enter position">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="salary">Salary</label>
+                        <input type="number" id="salary" name="salary" placeholder="Enter salary" step="0.01">
+                    </div>
+
+                    <button type="submit">Add Employee</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Employee Info. All rights reserved. |
+                <a href="/" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Home</a> |
+                <a href="/contact" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Contact</a> |
+                Crafted with excellence</p>
+        </div>
+    </footer>
+</body>
+</html>

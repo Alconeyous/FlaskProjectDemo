@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!-- htmlhint: attr-unsafe-chars:false -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Employee Info</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <a href="/" class="logo">Employee Info</a>
+            <nav>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/add_employee">Add Employee</a></li>
+                    <li><a href="/aboutus">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="content-wrapper">
+            <div class="page-container">
+                <h1>Welcome to Employee Info</h1>
+                <p>Manage your employee information with our comprehensive <a href="/add_employee" style="color: #667eea; text-decoration: none; font-weight: 600;">employee registration system</a>. Add new employees and maintain accurate records.</p>
+                <p>Our platform provides intuitive tools for HR management, employee tracking, and organizational data management.</p>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="/aboutus" class="btn">Learn More About Us</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Flask Professional. All rights reserved. |
+                <a href="/aboutus" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">About</a> |
+                <a href="/contact" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Contact</a> |
+                <a href="/registration" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Register</a> |
+                Crafted with excellence</p>
+        </div>
+    </footer>
+</body>
+</html>

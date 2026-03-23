@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<!-- htmlhint: attr-unsafe-chars:false -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Transfer Methods - Flask Professional</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <a href="/" class="logo">FlaskPro</a>
+            <nav>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/aboutus">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/registration">Register</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="content-wrapper">
+            <div class="page-container">
+                <h1>Data Transfer Methods in Flask</h1>
+                <p>Learn how to pass and store data between pages in Flask applications.</p>
+
+                <h2 style="color: #2c3e50; margin-top: 2rem;">1. Session (Server-Side Storage) ✓ Recommended</h2>
+                <div style="background: #efe; border-left: 4px solid #28a745; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p><strong>What it is:</strong> Data stored on server, secure encrypted cookie sent to client</p>
+                    <p><strong>Usage:</strong> User authentication, sensitive data, multi-page forms</p>
+                    <p><strong>Example:</strong> Registration form stores username and email in session</p>
+                    <p><strong>Code:</strong></p>
+                    <pre style="background: #f5f5f5; padding: 1rem; border-radius: 8px; overflow-x: auto;">
+# Store data in session
+session['username'] = 'john_doe'
+session['email'] = 'john@example.com'
+
+# Access data in template
+{{ session.username }}
+                    </pre>
+                </div>
+
+                <h2 style="color: #2c3e50; margin-top: 2rem;">2. URL Parameters (Query String)</h2>
+                <div style="background: #e7f3ff; border-left: 4px solid #007bff; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p><strong>What it is:</strong> Data visible in URL as ?key=value</p>
+                    <p><strong>Usage:</strong> Non-sensitive data, search filters, pagination</p>
+                    <p><strong>Example:</strong> /search?category=products&page=2</p>
+                    <p><strong>Code:</strong></p>
+                    <pre style="background: #f5f5f5; padding: 1rem; border-radius: 8px; overflow-x: auto;">
+# Access query parameters
+category = request.args.get('category')
+page = request.args.get('page')
+
+# Pass data via URL
+url_for('page', category='products', page=2)
+                    </pre>
+                </div>
+
+                <h2 style="color: #2c3e50; margin-top: 2rem;">3. Form POST Data</h2>
+                <div style="background: #fff8e1; border-left: 4px solid #ffc107; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p><strong>What it is:</strong> Data submitted via HTML form (hidden from URL)</p>
+                    <p><strong>Usage:</strong> Form submissions, file uploads, user input</p>
+                    <p><strong>Example:</strong> Contact form, registration form</p>
+                    <p><strong>Code:</strong></p>
+                    <pre style="background: #f5f5f5; padding: 1rem; border-radius: 8px; overflow-x: auto;">
+# Receive form data
+name = request.form.get('name')
+email = request.form.get('email')
+
+# Form in HTML
+&lt;form method="POST"&gt;
+    &lt;input type="text" name="name"&gt;
+&lt;/form&gt;
+                    </pre>
+                </div>
+
+                <h2 style="color: #2c3e50; margin-top: 2rem;">4. Cookies (Client-Side)</h2>
+                <div style="background: #f3e5f5; border-left: 4px solid #9c27b0; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p><strong>What it is:</strong> Small data files stored on client browser</p>
+                    <p><strong>Usage:</strong> User preferences, non-sensitive settings</p>
+                    <p><strong>Example:</strong> Theme preference, language selection</p>
+                    <p><strong>Code:</strong></p>
+                    <pre style="background: #f5f5f5; padding: 1rem; border-radius: 8px; overflow-x: auto;">
+# Set cookie
+response.set_cookie('theme', 'dark', max_age=7*24*60*60)
+
+# Get cookie
+theme = request.cookies.get('theme')
+                    </pre>
+                </div>
+
+                <h2 style="color: #2c3e50; margin-top: 2rem;">5. JSON API Requests</h2>
+                <div style="background: #e8f5e9; border-left: 4px solid #4caf50; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p><strong>What it is:</strong> Structured data exchange via AJAX/JavaScript</p>
+                    <p><strong>Usage:</strong> Real-time data updates, single-page applications</p>
+                    <p><strong>Example:</strong> Live search, notifications, form validation</p>
+                    <p><strong>Code:</strong></p>
+                    <pre style="background: #f5f5f5; padding: 1rem; border-radius: 8px; overflow-x: auto;">
+# Python endpoint
+@app.route('/api/data')
+def api_data():
+    return jsonify({'name': 'John', 'status': 'active'})
+
+// JavaScript
+fetch('/api/data').then(r =&gt; r.json())
+                    </pre>
+                </div>
+
+                <h2 style="color: #2c3e50; margin-top: 2rem;">Comparison Table</h2>
+                <table style="width: 100%; border-collapse: collapse; margin: 2rem 0;">
+                    <thead>
+                        <tr style="background: #f5f5f5;">
+                            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #ddd;">Method</th>
+                            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #ddd;">Security</th>
+                            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #ddd;">Visibility</th>
+                            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #ddd;">Use Case</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 1rem;"><strong>Session</strong></td>
+                            <td style="padding: 1rem;">✓ Secure</td>
+                            <td style="padding: 1rem;">Hidden</td>
+                            <td style="padding: 1rem;">Authentication, sensitive data</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd; background: #f9f9f9;">
+                            <td style="padding: 1rem;"><strong>URL Params</strong></td>
+                            <td style="padding: 1rem;">⚠ Visible</td>
+                            <td style="padding: 1rem;">Visible</td>
+                            <td style="padding: 1rem;">Filters, pagination, search</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 1rem;"><strong>Form POST</strong></td>
+                            <td style="padding: 1rem;">✓ Secure</td>
+                            <td style="padding: 1rem;">Hidden</td>
+                            <td style="padding: 1rem;">Form submissions, file upload</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd; background: #f9f9f9;">
+                            <td style="padding: 1rem;"><strong>Cookies</strong></td>
+                            <td style="padding: 1rem;">⚠ Medium</td>
+                            <td style="padding: 1rem;">Client</td>
+                            <td style="padding: 1rem;">Preferences, theme</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem;"><strong>JSON API</strong></td>
+                            <td style="padding: 1rem;">✓ Secure</td>
+                            <td style="padding: 1rem;">Hidden</td>
+                            <td style="padding: 1rem;">Real-time updates, AJAX</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2 style="color: #2c3e50; margin-top: 2rem;">Practical Example: Registration Flow</h2>
+                <div style="background: #f0f4ff; padding: 2rem; border-radius: 15px; margin: 2rem 0;">
+                    <p style="margin-top: 0;"><strong>How Your Registration Works:</strong></p>
+                    <ol style="color: #5a6c7d; line-height: 2;">
+                        <li>User fills registration form</li>
+                        <li>Form submits via POST with username, email, password</li>
+                        <li>Server validates data</li>
+                        <li>Data stored in <strong>session</strong> (server-side)</li>
+                        <li>Redirect to success page</li>
+                        <li>Success page reads from session and displays personalized message</li>
+                        <li>Session cleared on logout</li>
+                    </ol>
+                </div>
+
+                <div style="text-align: center; margin: 3rem 0;">
+                    <a href="/registration" class="btn">Try Registration Demo</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Flask Professional. All rights reserved. |
+                <a href="/" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Home</a> |
+                <a href="/aboutus" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">About</a> |
+                <a href="/contact" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Contact</a> |
+                Crafted with excellence</p>
+        </div>
+    </footer>
+</body>
+</html>

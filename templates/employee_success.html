@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Registration Successful</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <a href="/" class="logo">Employee Info</a>
+            <nav>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/admin">Admin</a></li>
+                    <li><a href="/add_employee">Add Employee</a></li>
+                    <li><a href="/aboutus">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <div class="content-wrapper">
+            <div class="page-container" style="text-align: center; max-width: 600px; margin: 4rem auto;">
+                <div style="font-size: 4rem; margin-bottom: 1rem; color: #28a745;">✓</div>
+                <h1>Employee Registered Successfully</h1>
+                <p style="font-size: 1.1rem; color: #333;">Great! A new employee has been added to your system.</p>
+
+                <div style="background: #efe; border: 1px solid #cfc; border-radius: 10px; padding: 1.5rem; margin-top: 1.5rem; text-align: left;">
+                    <p><strong>Name:</strong> {{ session.employee_name }}</p>
+                    <p><strong>Email:</strong> {{ session.employee_email }}</p>
+                    <p><strong>Department:</strong> {{ session.employee_department if session.employee_department else 'N/A' }}</p>
+                    <p><strong>Position:</strong> {{ session.employee_position if session.employee_position else 'N/A' }}</p>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <a href="/" class="btn">Go to Home</a>
+                    <a href="/add_employee" class="btn">Add Another Employee</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

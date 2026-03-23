@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- htmlhint: attr-unsafe-chars:false -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful - Flask Professional</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <a href="/" class="logo">FlaskPro</a>
+            <nav>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/aboutus">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/registration">Register</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="content-wrapper">
+            <div class="page-container" style="text-align: center; max-width: 600px; margin: 4rem auto;">
+                
+                <!-- Success Icon -->
+                <div style="font-size: 4rem; margin-bottom: 1rem;">✓</div>
+
+                <h1 style="color: #28a745; margin-bottom: 1rem;">Welcome, {{ session.username }}! ✓</h1>
+
+                <div style="background: #efe; border: 1px solid #cfc; border-radius: 10px; padding: 2rem; margin-bottom: 2rem;">
+                    <p style="font-size: 1.1rem; color: #363; margin-bottom: 1rem;">
+                        Registration Successful!
+                    </p>
+                    <p style="color: #5a6c7d; margin-bottom: 1rem;">
+                        Your account has been created successfully.
+                    </p>
+                    <div style="background: white; padding: 1rem; border-radius: 8px; text-align: left; margin-top: 1rem;">
+                        <p style="margin: 0.5rem 0;"><strong>Username:</strong> {{ session.username }}</p>
+                        <p style="margin: 0.5rem 0;"><strong>Email:</strong> {{ session.email }}</p>
+                        {% if session.phone != 'Not provided' %}
+                        <p style="margin: 0.5rem 0;"><strong>Phone:</strong> {{ session.phone }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <h2 style="color: #2c3e50; font-size: 1.3rem; margin: 2rem 0 1rem;">What's Next?</h2>
+                
+                <div style="background: rgba(102, 126, 234, 0.1); border-radius: 15px; padding: 2rem; margin-bottom: 2rem;">
+                    <ul style="text-align: left; color: #5a6c7d; line-height: 2; padding-left: 1.5rem; margin: 0;">
+                        <li><strong>✓ Account Created:</strong> Your profile is ready to use</li>
+                        <li><strong>✓ Email Verified:</strong> Check your email for confirmation</li>
+                        <li><strong>✓ Full Access:</strong> All features are now available</li>
+                    </ul>
+                </div>
+
+                <div style="margin: 3rem 0;">
+                    <a href="/" class="btn" style="display: inline-block; margin: 0 0.5rem;">Go to Home</a>
+                    <a href="/contact" class="btn" style="display: inline-block; margin: 0 0.5rem;">Contact Us</a>
+                    <a href="/logout" class="btn" style="display: inline-block; margin: 0 0.5rem; background: linear-gradient(45deg, #dc3545, #c82333);">Logout</a>
+                </div>
+
+                <p style="color: #999; margin-top: 2rem; font-size: 0.95rem;">
+                    Account Details: An email with your account information has been sent to your registered email address.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Flask Professional. All rights reserved. |
+                <a href="/" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Home</a> |
+                <a href="/aboutus" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">About</a> |
+                <a href="/contact" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Contact</a> |
+                Crafted with excellence</p>
+        </div>
+    </footer>
+</body>
+</html>

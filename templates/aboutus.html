@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- htmlhint: attr-unsafe-chars:false -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Employee Info</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <a href="/" class="logo">Employee Info</a>
+            <nav>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/add_employee">Add Employee</a></li>
+                    <li><a href="/aboutus">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="content-wrapper">
+            <div class="page-container">
+                <h1>About Flask Professional</h1>
+
+                <p>We are a premier web development company specializing in creating exceptional digital experiences using cutting-edge technologies. Our team of expert developers and designers work tirelessly to deliver solutions that exceed expectations and drive business success.</p>
+
+                <h2>Our Mission</h2>
+                <p>To empower businesses with innovative web solutions that combine technical excellence, aesthetic design, and unparalleled user experience. We believe in creating applications that not only function flawlessly but also inspire and engage users.</p>
+
+                <h2>Why Choose Us</h2>
+                <ul style="color: #5a6c7d; padding-left: 2rem; line-height: 2;">
+                    <li><strong>Expertise:</strong> Years of experience in modern web development</li>
+                    <li><strong>Innovation:</strong> Always staying ahead with the latest technologies</li>
+                    <li><strong>Quality:</strong> Rigorous testing and attention to detail</li>
+                    <li><strong>Support:</strong> Dedicated customer service and <a href="/contact" style="color: #667eea; text-decoration: none; font-weight: 600;">maintenance</a></li>
+                </ul>
+
+                <div style="text-align: center; margin-top: 3rem;">
+                    <a href="/contact" class="btn">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Flask Professional. All rights reserved. |
+                <a href="/" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Home</a> |
+                <a href="/contact" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Contact</a> |
+                <a href="/registration" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Register</a> |
+                Crafted with excellence</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- htmlhint: attr-unsafe-chars:false -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Employee Info</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <a href="/" class="logo">Employee Info</a>
+            <nav>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/add_employee">Add Employee</a></li>
+                    <li><a href="/aboutus">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="content-wrapper">
+            <div class="contact-container">
+                <h1>Contact Us</h1>
+
+                <!-- Messages: Flash success and error notifications -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div style="padding: 1rem; margin-bottom: 1rem; border-radius: 10px;
+                                        background-color: {% if category == 'error' %}#fee{% else %}#efe{% endif %};
+                                        border: 1px solid {% if category == 'error' %}#fcc{% else %}#cfc{% endif %};
+                                        color: {% if category == 'error' %}#c33{% else %}#363{% endif %};">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <!-- Contact Image -->
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <img src="{{ url_for('static', filename='images/jake.png') }}"
+                         alt="Get in touch with our professional team"
+                         style="max-width: 100%; height: 300px; object-fit: cover; border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);">
+                </div>
+
+                <p style="text-align: center; margin-bottom: 2rem; color: #5a6c7d;">Ready to start your next project? We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+
+                <form method="POST" action="/contact">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="6" placeholder="Tell us about your project or inquiry..." required></textarea>
+                    </div>
+
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Flask Professional. All rights reserved. |
+                <a href="/" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Home</a> |
+                <a href="/aboutus" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">About</a> |
+                <a href="/registration" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Register</a> |
+                Crafted with excellence</p>
+        </div>
+    </footer>
+</body>
+</html>

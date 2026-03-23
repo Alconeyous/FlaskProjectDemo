@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users - Flask Professional</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <a href="/" class="logo">FlaskPro</a>
+            <nav>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/aboutus">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/registration">Register</a></li>
+                    <li><a href="/users">Users</a></li>
+                    <li><a href="/logout">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="content-wrapper">
+            <div class="contact-container">
+                <h1>Registered Users</h1>
+
+                {% if users %}
+                    <div class="users-table">
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 2rem;">
+                            <thead>
+                                <tr style="background-color: #f8f9fa;">
+                                    <th style="padding: 1rem; border: 1px solid #ddd; text-align: left;">ID</th>
+                                    <th style="padding: 1rem; border: 1px solid #ddd; text-align: left;">Username</th>
+                                    <th style="padding: 1rem; border: 1px solid #ddd; text-align: left;">Email</th>
+                                    <th style="padding: 1rem; border: 1px solid #ddd; text-align: left;">Phone</th>
+                                    <th style="padding: 1rem; border: 1px solid #ddd; text-align: left;">Registered</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for user in users %}
+                                    <tr>
+                                        <td style="padding: 1rem; border: 1px solid #ddd;">{{ user.id }}</td>
+                                        <td style="padding: 1rem; border: 1px solid #ddd;">{{ user.username }}</td>
+                                        <td style="padding: 1rem; border: 1rem; border: 1px solid #ddd;">{{ user.email }}</td>
+                                        <td style="padding: 1rem; border: 1px solid #ddd;">{{ user.phone or 'N/A' }}</td>
+                                        <td style="padding: 1rem; border: 1px solid #ddd;">{{ user.created_at.strftime('%Y-%m-%d %H:%M') if user.created_at else 'N/A' }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p style="text-align: center; margin-top: 2rem; font-size: 1.2rem; color: #666;">
+                        No users registered yet.
+                    </p>
+                {% endif %}
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="/registration" class="btn">Register New User</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
